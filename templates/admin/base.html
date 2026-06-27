@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Admin{% endblock %} — AcaciaFund</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<button id="sidebar-toggle" class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M3 12h18M3 6h18M3 18h18"/>
+  </svg>
+</button>
+<nav class="sidebar" id="sidebar">
+<div class="sidebar-header">
+  <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close sidebar">&times;</button>
+  <strong>AcaciaFund</strong> Admin
+</div>
+  <div class="sidebar-nav">
+    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active_page == 'dashboard' else '' }}">
+      <span class="icon">📊</span> Dashboard
+    </a>
+    <a href="{{ url_for('article_list') }}" class="{{ 'active' if active_page == 'articles' else '' }}">
+      <span class="icon">📰</span> Articles
+    </a>
+    <a href="{{ url_for('gallery') }}" class="{{ 'active' if active_page == 'gallery' else '' }}">
+      <span class="icon">🖼</span> Gallery
+    </a>
+    <a href="{{ url_for('manifest_editor') }}" class="{{ 'active' if active_page == 'manifest' else '' }}">
+      <span class="icon">📄</span> Manifest
+    </a>
+    <a href="{{ url_for('pipeline') }}" class="{{ 'active' if active_page == 'pipeline' else '' }}">
+      <span class="icon">⚙️</span> Pipeline
+    </a>
+    <a href="{{ url_for('quality') }}" class="{{ 'active' if active_page == 'quality' else '' }}">
+      <span class="icon">📈</span> Quality
+    </a>
+    <a href="{{ url_for('coverage') }}" class="{{ 'active' if active_page == 'coverage' else '' }}">
+      <span class="icon">🎯</span> Coverage
+    </a>
+    <a href="{{ url_for('sources') }}" class="{{ 'active' if active_page == 'sources' else '' }}">
+      <span class="icon">🔗</span> Sources
+    </a>
+    <a href="{{ url_for('curated_tester') }}" class="{{ 'active' if active_page == 'curated_tester' else '' }}">
+      <span class="icon">🧪</span> Curated Test
+    </a>
+    <hr style="margin: 10px 0; border: none; border-top: 1px solid #ddd;">
+    <a href="{{ url_for('admin_logout') }}" class="logout-link" onclick="return confirm('Logout?')">
+      <span class="icon">🚪</span> Logout
+    </a>
+  </div>
+</nav>
+{% block content %}{% endblock %}
+<div id="toast-container"></div>
+<script src="/static/admin.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
